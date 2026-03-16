@@ -8,8 +8,11 @@ import torch
 from torch import nn
 import gpytorch
 from botorch.models import SingleTaskGP
-from botorch.models.gp_regression import MIN_INFERRED_NOISE_LEVEL
-from botorch.fit import fit_gpytorch_model
+try:
+    from botorch.models.gp_regression import MIN_INFERRED_NOISE_LEVEL
+except ImportError:
+    MIN_INFERRED_NOISE_LEVEL = 1e-6
+from botorch.fit import fit_gpytorch_mll as fit_gpytorch_model
 from gpytorch.mlls import ExactMarginalLogLikelihood
 from gpytorch.likelihoods import GaussianLikelihood
 from gpytorch.priors.torch_priors import GammaPrior
